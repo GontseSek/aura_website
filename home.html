@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA · darkness meets elegance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: #e3dcd2;
+      line-height: 1.5;
+    }
+
+    .wix-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 2rem;
+      background: #121212;
+      border-bottom: 1px solid #2e2e2e;
+      font-size: 0.85rem;
+      color: #aaa;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .wix-left {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .wix-left span, .wix-left a {
+      cursor: default;
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    .wix-left a:hover {
+      color: #ecc9a7;
+    }
+
+    .wix-right {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .weather {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .weather i {
+      color: #dbb67b;
+    }
+
+    .search-icon {
+      color: #bbb;
+    }
+
+    .page {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 3rem;
+    }
+
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      overflow: hidden;
+      border-radius: 20px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.8);
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      display: flex;
+      align-items: center;
+      padding-left: 6%;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .slide-content {
+      max-width: 550px;
+      background: rgba(10, 10, 10, 0.5);
+      backdrop-filter: blur(3px);
+      padding: 2rem 2.5rem;
+      border-radius: 30px;
+      border-left: 4px solid #d4a373;
+      color: white;
+      text-shadow: 0 2px 5px #00000050;
+    }
+
+    .slide-content h1 {
+      font-size: 3.4rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+
+    .slide-content h1 span {
+      font-weight: 600;
+      color: #ecc9a7;
+    }
+
+    .slide-content p {
+      margin: 1rem 0 1.8rem;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1.5px solid #e3dcd2;
+      color: #e3dcd2;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #e3dcd2;
+      color: #0b0b0b;
+    }
+
+    .slide-1 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/pvgt0gCH/photo-1739831741662-3a20ff596cca.avif'); }
+    .slide-2 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/j9FGswj3/photo-1739831741662-3a20ff596cca-1.avif'); }
+    .slide-3 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/0jrqmSKY/photo-1739831741094-dbe81337661a.avif'); }
+    .slide-4 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/vCbQWFnQ/spraying-perfume-image.avif'); }
+    .slide-5 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/jZHRCZHT/black-outwood.avif'); }
+    .slide-6 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/1fDVK4Xf/istockphoto-118367428-1024x1024.jpg'); }
+    .slide-7 { background-image: linear-gradient(77deg, #0f0f0f 0%, #3e2e1e80 100%), url('https://i.ibb.co/C58CKJpR/man-holding-perfume.jpg'); }
+
+    .dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 12px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot.active-dot {
+      background: #ecc9a7;
+      transform: scale(1.3);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+      border-left: 6px solid #b28b5e;
+      padding-left: 1.5rem;
+    }
+
+    .section-card {
+      background: #151515;
+      border-radius: 28px;
+      padding: 2rem 2.2rem;
+      margin: 2rem 0 2.8rem;
+      border: 1px solid #2e2b27;
+    }
+
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .family-item {
+      background: #1f1e1c;
+      padding: 1.6rem 1.5rem;
+      border-radius: 20px;
+      border-bottom: 3px solid #846d54;
+    }
+
+    .family-item h3 {
+      color: #ecc9a7;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .layering-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .step {
+      flex: 1 1 200px;
+      background: #1f1e1b;
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .step i {
+      color: #b28b5e;
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .care-box {
+      background: #1e1b18;
+      padding: 1.8rem;
+      border-radius: 24px;
+    }
+
+    .ask-aria {
+      background: #000;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid #735e48;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .enquiry-form {
+      background: #1b1917;
+      padding: 2.2rem;
+      border-radius: 30px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    .form-group {
+      flex: 1 1 200px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #2c2824;
+      border: 1px solid #4f443b;
+      padding: 0.9rem 1.2rem;
+      border-radius: 40px;
+      color: #f0e3d5;
+      font-size: 0.95rem;
+    }
+
+    .submit-btn {
+      background: #9f8346;
+      border: none;
+      color: black;
+      font-weight: bold;
+      padding: 0.9rem 2.8rem;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+
+    .contact-direct {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: #1e1a16;
+      border-radius: 28px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid #3b352f;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #93897e;
+    }
+
+    .page-indicator {
+      color: #ab9f93;
+      background: #23201d;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .wix-bar {
+        flex-direction: column;
+        align-items: start;
+      }
+      .slide-content h1 {
+        font-size: 2.2rem;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="wix-bar">
+    <div class="wix-left">
+      <a href="home.html"><i class="fas fa-globe"></i> Aura</a>
+      <a href="shop.html">Shop</a>
+      <a href="discover.html">Discover</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="wix-right">
+      <span class="weather"><i class="fas fa-sun"></i> 25°C Sunny</span>
+      <span class="search-icon"><i class="fas fa-search"></i></span>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <div class="slideshow-container">
+      <div class="slide slide-1 active">
+        <div class="slide-content">
+          <h1>AURA <span>where darkness<br>meets elegance</span></h1>
+          <p>Luxury fragrances crafted for men and women, where bold darkness meets soft elegance.</p>
+          <a href="shop.html" class="btn">DISCOVER</a>
+        </div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-content">
+          <h1>THE ESSENCE <span>of AURA</span></h1>
+          <p>Woody, floral, oriental – find your signature aura.</p>
+          <a href="shop.html" class="btn">EXPLORE LAYERING</a>
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-content">
+          <h1>THE FRAGRANCE <span>masterclass</span></h1>
+          <p>Olfactory pyramid & art of selection. Elevate your presence.</p>
+          <a href="shop.html" class="btn">SHOP NOW</a>
+        </div>
+      </div>
+      <div class="slide slide-4">
+        <div class="slide-content">
+          <h1>EXQUISITE <span>craftsmanship</span></h1>
+          <p>Each bottle tells a story of luxury and refinement.</p>
+          <a href="discover.html" class="btn">EXPLORE</a>
+        </div>
+      </div>
+      <div class="slide slide-5">
+        <div class="slide-content">
+          <h1>DARK <span>intoxicating</span></h1>
+          <p>Rich oud and exotic woods for the bold at heart.</p>
+          <a href="discover.html" class="btn">VIEW COLLECTION</a>
+        </div>
+      </div>
+      <div class="slide slide-6">
+        <div class="slide-content">
+          <h1>THE PERFECT <span>gift</span></h1>
+          <p>Luxury fragrances for every occasion.</p>
+          <a href="shop.html" class="btn">GIFT SETS</a>
+        </div>
+      </div>
+      <div class="slide slide-7">
+        <div class="slide-content">
+          <h1>YOUR SIGNATURE <span>AWAITS</span></h1>
+          <p>Discover the scent that defines you.</p>
+          <a href="discover.html" class="btn">FIND YOUR AURA</a>
+        </div>
+      </div>
+      <div class="dots">
+        <span class="dot active-dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+        <span class="dot" onclick="currentSlide(6)"></span>
+        <span class="dot" onclick="currentSlide(7)"></span>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>✧ The Architecture of Scent</h2>
+      <p>Understanding fragrance families is the first step in finding your signature AURA. Explore the four foundational pillars of modern perfumery.</p>
+      <div class="family-grid">
+        <div class="family-item">
+          <h3>🌸 Floral</h3>
+          <p>Romantic & timeless. Rose, jasmine, lily. For soft elegance.</p>
+        </div>
+        <div class="family-item">
+          <h3>🌲 Woody</h3>
+          <p>Earthy & mysterious. Sandalwood, cedar, vetiver. Quiet strength.</p>
+        </div>
+        <div class="family-item">
+          <h3>🌙 Oriental</h3>
+          <p>Warm & opulent. Spices, amber, resins. Unapologetically luxurious.</p>
+        </div>
+        <div class="family-item">
+          <h3>🍊 Fresh</h3>
+          <p>Clean & invigorating. Citrus, marine notes. Vibrant daily wear.</p>
+        </div>
+      </div>
+      <div class="page-indicator"><i class="far fa-file"></i> About Aura Fragrances</div>
+    </div>
+
+    <div class="two-col">
+      <div class="care-box">
+        <h3 style="font-size: 2rem; font-weight: 300;">🔮 Personal Preference</h3>
+        <p>Identify the olfactory families that speak to your essence — from dark Ouds to crisp Bergamot.</p>
+      </div>
+      <div class="care-box">
+        <h3 style="font-size: 2rem; font-weight: 300;">🌇 Occasion & Intent</h3>
+        <p>Subtle radiance for dawn, bold lingering opulence for night.</p>
+      </div>
+      <div class="care-box">
+        <h3 style="font-size: 2rem; font-weight: 300;">🔄 Scent Evolution</h3>
+        <p>Allow the formula to bloom on skin; natural warmth creates your unique AURA.</p>
+      </div>
+    </div>
+
+    <div class="section-card" style="background: #1a1714;">
+      <h2>✧ The Signature Layering Guide</h2>
+      <p>Fragrance layering is the secret to a multifaceted aroma. Blend complementary notes to personalize your aura.</p>
+      <div class="layering-steps">
+        <div class="step"><i class="fas fa-tree"></i> <strong>Apply intense, woody</strong> scents first as foundation.</div>
+        <div class="step"><i class="fas fa-hand"></i> <strong>Focus on pulse points</strong> — neck, wrists, inner elbows.</div>
+        <div class="step"><i class="fas fa-balance-scale"></i> <strong>Balance rich ambers</strong> with brighter fresh spices.</div>
+      </div>
+      <a href="discover.html" class="btn" style="border-color:#b99e7c;">DISCOVER THE SCENTS</a>
+      <div style="margin-top: 1.5rem;"><i class="far fa-file"></i> About Aura Fragrances</div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin: 2rem 0;">
+      <div style="flex: 1; min-width: 260px;">
+        <h3>💧 Where to apply?</h3>
+        <p>Pulse points — neck, wrists, inner elbows. Body heat diffuses the fragrance naturally.</p>
+      </div>
+      <div style="flex: 1; min-width: 260px;">
+        <h3>⏳ Maximize longevity</h3>
+        <p>Hydrate skin with unscented lotion. Never rub wrists — it breaks top notes.</p>
+      </div>
+      <div style="flex: 1; min-width: 260px;">
+        <h3>🍾 Store correctly</h3>
+        <p>Keep in cool, dark place. Avoid sun / heat to protect oil integrity.</p>
+        <div class="ask-aria"><i class="far fa-comment-dots"></i> Ask Aria</div>
+      </div>
+    </div>
+
+    <div style="background: #1e1b18; border-radius: 40px; padding: 2.5rem; margin: 2.5rem 0;">
+      <h2 style="border-left-color: #b89d7a;">YOUR SIGNATURE AURA AWAITS</h2>
+      <p>Step into a world where darkness meets elegance. Exclusive unisex collections, private olfactory consultations, global shipping.</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0;">
+        <a href="shop.html" class="btn" style="background: #b28b5e; color: black; border: none;">SHOP NOW</a>
+        <a href="#contact" class="btn">BOOK VISIT</a>
+      </div>
+    </div>
+
+    <div id="contact" class="enquiry-form">
+      <h2 style="border-left-color: #c7a47b;">ENQUIRIES · CONNECT WITH AURA</h2>
+      <p>Our fragrance experts are dedicated to helping you find your signature aura. Bespoke inquiries, shipping, consultations.</p>
+      <div class="form-row">
+        <div class="form-group"><input type="text" placeholder="First name"></div>
+        <div class="form-group"><input type="text" placeholder="Last name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><input type="tel" placeholder="Phone"></div>
+        <div class="form-group"><input type="email" placeholder="Email"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><input type="text" placeholder="Address"></div>
+        <div class="form-group">
+          <select>
+            <option>Reason for enquiry</option>
+            <option>Bespoke</option>
+            <option>Shipping</option>
+            <option>Consultation</option>
+          </select>
+        </div>
+      </div>
+      <button class="submit-btn">Submit</button>
+    </div>
+
+    <div class="contact-direct">
+      <div><strong>BOUTIQUE</strong><br>1775 Themba Street<br>Welkom 9463</div>
+      <div><strong>DIRECT</strong><br>gontsehkula@aurafragrance.com<br>+27 746321323</div>
+      <div><strong>SOCIAL</strong><br>@aura.fragrances @aura_atelier</div>
+    </div>
+
+    <div class="footer-note">
+      <span>© 2024 AURA. All rights Reserved.</span>
+    </div>
+
+  </div>
+
+  <script>
+    let slideIndex = 1;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+      if (n > slides.length) slideIndex = 1;
+      if (n < 1) slideIndex = slides.length;
+      
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active-dot'));
+
+      slides[slideIndex-1].classList.add('active');
+      dots[slideIndex-1].classList.add('active-dot');
+    }
+
+    function currentSlide(n) {
+      slideIndex = n;
+      showSlide(slideIndex);
+    }
+
+    setInterval(() => {
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      showSlide(slideIndex);
+    }, 5000);
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        slideIndex = idx + 1;
+        showSlide(slideIndex);
+      });
+    });
+
+    showSlide(1);
+  </script>
+
+  <script>
+    console.log('AURA fragrance');
+  </script>
+</body>
+</html>
+

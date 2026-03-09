@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover the Scents · AURA Fragrances</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: #e3dcd2;
+      line-height: 1.5;
+    }
+
+    .wix-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 2rem;
+      background: #121212;
+      border-bottom: 1px solid #2e2e2e;
+      font-size: 0.85rem;
+      color: #aaa;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .wix-left {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .wix-left span, .wix-left a {
+      cursor: default;
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    .wix-left a:hover {
+      color: #ecc9a7;
+    }
+
+    .wix-right {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .weather {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .weather i {
+      color: #dbb67b;
+    }
+
+    .search-icon {
+      color: #bbb;
+    }
+
+    .page {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      border-left: none;
+      padding-left: 0;
+      color: #ecc9a7;
+    }
+
+    .page-header h1 span {
+      font-weight: 600;
+      color: #e3dcd2;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      color: #93897e;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 450px;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .gallery-overlay h3 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #ecc9a7;
+      margin-bottom: 0.5rem;
+    }
+
+    .gallery-overlay p {
+      font-size: 1rem;
+      color: #bbb;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-overlay .scent-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .scent-note {
+      background: rgba(178, 139, 94, 0.3);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: #d4a373;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1.5px solid #e3dcd2;
+      color: #e3dcd2;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #e3dcd2;
+      color: #0b0b0b;
+    }
+
+    .btn-primary {
+      background: #b28b5e;
+      border-color: #b28b5e;
+      color: #0b0b0b;
+    }
+
+    .btn-primary:hover {
+      background: #c9a06e;
+      border-color: #c9a06e;
+    }
+
+    .cta-section {
+      background: #1e1b18;
+      border-radius: 40px;
+      padding: 3rem;
+      margin: 4rem 0;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .cta-section p {
+      color: #93897e;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid #3b352f;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #93897e;
+    }
+
+    @media (max-width: 700px) {
+      .wix-bar {
+        flex-direction: column;
+        align-items: start;
+      }
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item {
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wix-bar">
+    <div class="wix-left">
+      <a href="home.html"><i class="fas fa-globe"></i> Aura</a>
+      <a href="shop.html">Shop</a>
+      <a href="discover.html">Discover</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="wix-right">
+      <span class="weather"><i class="fas fa-sun"></i> 25°C Sunny</span>
+      <span class="search-icon"><i class="fas fa-search"></i></span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="page-header">
+      <h1>Discover <span>the Scents</span></h1>
+      <p>Explore our curated collection of luxury fragrances. Each scent tells a unique story of elegance and sophistication.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Image 1 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/pvgt0gCH/photo-1739831741662-3a20ff596cca.avif" alt="AURA Signature">
+        <div class="gallery-overlay">
+          <h3>✦ AURA Signature</h3>
+          <p>The essence of elegance captured in a bottle.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Bergamot</span>
+            <span class="scent-note">Rose</span>
+            <span class="scent-note">Oud</span>
+            <span class="scent-note">Musk</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+
+      <!-- Image 2 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/j9FGswj3/photo-1739831741662-3a20ff596cca-1.avif" alt="Dark Elegance">
+        <div class="gallery-overlay">
+          <h3>✦ Dark Elegance</h3>
+          <p>Where darkness meets sophisticated allure.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Vanilla</span>
+            <span class="scent-note">Amber</span>
+            <span class="scent-note">Sandalwood</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+
+      <!-- Image 3 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/0jrqmSKY/photo-1739831741094-dbe81337661a.avif" alt="Mystic Night">
+        <div class="gallery-overlay">
+          <h3>✦ Mystic Night</h3>
+          <p>Intoxicating notes for the mysterious soul.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Black Pepper</span>
+            <span class="scent-note">Leather</span>
+            <span class="scent-note">Vetiver</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+
+      <!-- Image 4 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/vCbQWFnQ/spraying-perfume-image.avif" alt="Essence of Luxury">
+        <div class="gallery-overlay">
+          <h3>✦ Essence of Luxury</h3>
+          <p>The art of fragrance, perfected.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Jasmine</span>
+            <span class="scent-note">Tuberose</span>
+            <span class="scent-note">White Musk</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+
+      <!-- Image 5 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/jZHRCZHT/black-outwood.avif" alt="Oud Supreme">
+        <div class="gallery-overlay">
+          <h3>✦ Oud Supreme</h3>
+          <p>Rich, woody depth for the bold connoisseur.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Oud</span>
+            <span class="scent-note">Cedar</span>
+            <span class="scent-note">Patchouli</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+
+      <!-- Image 6 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/1fDVK4Xf/istockphoto-118367428-1024x1024.jpg" alt="Golden Hour">
+        <div class="gallery-overlay">
+          <h3>✦ Golden Hour</h3>
+          <p>Warm, radiant notes for memorable moments.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Citrus</span>
+            <span class="scent-note">Honey</span>
+            <span class="scent-note">Amber</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+
+      <!-- Image 7 -->
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/C58CKJpR/man-holding-perfume.jpg" alt="Timeless Classic">
+        <div class="gallery-overlay">
+          <h3>✦ Timeless Classic</h3>
+          <p>Enduring sophistication for the modern individual.</p>
+          <div class="scent-notes">
+            <span class="scent-note">Lavender</span>
+            <span class="scent-note">Bergamot</span>
+            <span class="scent-note">Oakmoss</span>
+          </div>
+          <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2>Find Your Signature Scent</h2>
+      <p>Ready to discover the fragrance that defines you? Explore our full collection or book a private consultation.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="shop.html" class="btn btn-primary">SHOP NOW</a>
+        <a href="contact.html" class="btn">BOOK CONSULTATION</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>© 2024 AURA. All rights Reserved.</span>
+    </div>
+  </div>
+
+  <script>
+    console.log('AURA - Discover the Scents');
+  </script>
+</body>
+</html>
+

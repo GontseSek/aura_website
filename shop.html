@@ -1,0 +1,409 @@
+ons navigate t<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop · AURA Fragrances</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: #e3dcd2;
+      line-height: 1.5;
+    }
+
+    .wix-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 2rem;
+      background: #121212;
+      border-bottom: 1px solid #2e2e2e;
+      font-size: 0.85rem;
+      color: #aaa;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .wix-left {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .wix-left span, .wix-left a {
+      cursor: default;
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    .wix-left a:hover {
+      color: #ecc9a7;
+    }
+
+    .wix-right {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .weather {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .weather i {
+      color: #dbb67b;
+    }
+
+    .search-icon {
+      color: #bbb;
+    }
+
+    .page {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      border-left: 6px solid #b28b5e;
+      padding-left: 1.5rem;
+    }
+
+    .subtitle {
+      color: #93897e;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      background: transparent;
+      border: 1px solid #3a3530;
+      color: #aaa;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category-btn:hover, .category-btn.active {
+      background: #b28b5e;
+      color: #0b0b0b;
+      border-color: #b28b5e;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: #151515;
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #2e2b27;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 250px;
+      background: #1f1e1c;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-image i {
+      font-size: 4rem;
+      color: #4a4035;
+    }
+
+    .product-badge {
+      display: inline-block;
+      background: #7d5d3a;
+      color: #fff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #ecc9a7;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-type {
+      color: #7a6e61;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-notes {
+      color: #93897e;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #d4a373;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1.5px solid #e3dcd2;
+      color: #e3dcd2;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #e3dcd2;
+      color: #0b0b0b;
+    }
+
+    .btn-primary {
+      background: #b28b5e;
+      border-color: #b28b5e;
+      color: #0b0b0b;
+    }
+
+    .btn-primary:hover {
+      background: #c9a06e;
+      border-color: #c9a06e;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid #3b352f;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #93897e;
+    }
+
+    @media (max-width: 700px) {
+      .wix-bar {
+        flex-direction: column;
+        align-items: start;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="wix-bar">
+    <div class="wix-left">
+      <a href="home.html"><i class="fas fa-globe"></i> Aura</a>
+      <a href="shop.html">Shop</a>
+      <a href="discover.html">Discover</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="wix-right">
+      <span class="weather"><i class="fas fa-sun"></i> 25°C Sunny</span>
+      <span class="search-icon"><i class="fas fa-search"></i></span>
+    </div>
+  </div>
+
+  <div class="page">
+    <h1>✧ Discover Our Collection</h1>
+    <p class="subtitle">Luxury fragrances crafted for men and women</p>
+
+    <div class="category-tabs">
+      <button class="category-btn active" onclick="filterProducts('all')">All</button>
+      <button class="category-btn" onclick="filterProducts('men')">Men</button>
+      <button class="category-btn" onclick="filterProducts('women')">Women</button>
+      <button class="category-btn" onclick="filterProducts('unisex')">Unisex</button>
+    </div>
+
+    <div class="products-grid" id="products">
+      <!-- Men's Collection -->
+      <div class="product-card" data-category="men">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&auto=format&fit=crop" alt="Noir Intense">
+        </div>
+        <span class="product-badge">MEN</span>
+        <h3 class="product-name">NOIR INTENSE</h3>
+        <p class="product-type">Woody Oriental</p>
+        <p class="product-notes">Oud, Sandalwood, Amber, Black Pepper</p>
+        <p class="product-price">R2,450</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop" alt="Dark Velvet">
+        </div>
+        <span class="product-badge">MEN</span>
+        <h3 class="product-name">DARK VELVET</h3>
+        <p class="product-type">Woody Spicy</p>
+        <p class="product-notes">Bergamot, Vanilla, Cedar, Patchouli</p>
+        <p class="product-price">R1,890</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <div class="product-card" data-category="men">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1523293188086-b431e93f9e2b?w=400&auto=format&fit=crop" alt="Midnight Oud">
+        </div>
+        <span class="product-badge">MEN</span>
+        <h3 class="product-name">MIDNIGHT OUD</h3>
+        <p class="product-type">Oriental</p>
+        <p class="product-notes">Rose, Oud, Saffron, Musk</p>
+        <p class="product-price">R2,890</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <!-- Women's Collection -->
+      <div class="product-card" data-category="women">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop" alt="Luna Rose">
+        </div>
+        <span class="product-badge">WOMEN</span>
+        <h3 class="product-name">LUNA ROSE</h3>
+        <p class="product-type">Floral</p>
+        <p class="product-notes">Rose, Jasmine, Sandalwood, White Musk</p>
+        <p class="product-price">R1,750</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&auto=format&fit=crop" alt="Amber Glow">
+        </div>
+        <span class="product-badge">WOMEN</span>
+        <h3 class="product-name">AMBER GLOW</h3>
+        <p class="product-type">Oriental Floral</p>
+        <p class="product-notes">Vanilla, Amber, Jasmine, Patchouli</p>
+        <p class="product-price">R1,990</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <div class="product-card" data-category="women">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=400&auto=format&fit=crop" alt="Velvet Bloom">
+        </div>
+        <span class="product-badge">WOMEN</span>
+        <h3 class="product-name">VELVET BLOOM</h3>
+        <p class="product-type">Floral Woody</p>
+        <p class="product-notes">Tuberose, Ylang-Ylang, Coconut, Sandalwood</p>
+        <p class="product-price">R2,150</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <!-- Unisex Collection -->
+      <div class="product-card" data-category="unisex">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1615635940214-69e7b3b6e7b0?w=400&auto=format&fit=crop" alt="Aura Signature">
+        </div>
+        <span class="product-badge">UNISEX</span>
+        <h3 class="product-name">AURA SIGNATURE</h3>
+        <p class="product-type">Woody Oriental</p>
+        <p class="product-notes">Bergamot, Rose, Oud, Musk</p>
+        <p class="product-price">R2,690</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <div class="product-card" data-category="unisex">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1602526212470-d5f26863e09e?w=400&auto=format&fit=crop" alt="Essence Dark">
+        </div>
+        <span class="product-badge">UNISEX</span>
+        <h3 class="product-name">ESSENCE DARK</h3>
+        <p class="product-type">Amber Woody</p>
+        <p class="product-notes">Labdanum, Benzoin, Sandalwood, Black Amber</p>
+        <p class="product-price">R1,990</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+
+      <div class="product-card" data-category="unisex">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1620660334852-157c4e194b09?w=400&auto=format&fit=crop" alt="Mystic Wood">
+        </div>
+        <span class="product-badge">UNISEX</span>
+        <h3 class="product-name">MYSTIC WOOD</h3>
+        <p class="product-type">Woody Fresh</p>
+        <p class="product-notes">Cedar, Vetiver, Green Apple, White Musk</p>
+        <p class="product-price">R1,650</p>
+        <a href="#" class="btn btn-primary">Add to Cart</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>© 2024 AURA. All rights Reserved.</span>
+    </div>
+  </div>
+
+  <script>
+    function filterProducts(category) {
+      const products = document.querySelectorAll('.product-card');
+      const buttons = document.querySelectorAll('.category-btn');
+      
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      products.forEach(product => {
+        if (category === 'all' || product.dataset.category === category) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
